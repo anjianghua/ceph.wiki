@@ -42,12 +42,12 @@ ID WEIGHT  TYPE NAME       UP/DOWN REWEIGHT PRIMARY-AFFINITY
 ### 2. 修复down掉的osd(该方法主要应用于某个osd物理损坏，导致激活不了)
 #### 2.1. 查看osd树
 ```bash
-root@ceph01:~# ceph osd tree
+[root@node1 ~]# ceph osd tree
 ID WEIGHT  TYPE NAME       UP/DOWN REWEIGHT PRIMARY-AFFINITY 
 -1 0.29279 root default                                      
--2 0.14639     host ceph01                                   
+-2 0.14639     host node1                                   
  0 0.14639         osd.0        up  1.00000          1.00000 
--3 0.14639     host ceph02                                   
+-3 0.14639     host node2                                   
  1 0.14639         osd.1      down        0          1.00000 
 ```
 发现osd.1是down掉的
@@ -59,27 +59,27 @@ osd.1 is already out.
 ```
 #### 2.3. 从集群中删除
 ```bash
-root@ceph02:~# ceph osd rm osd.1  
+[root@node1 ~]# ceph osd rm osd.1  
 removed osd.1
 ```
 #### 2.4. 从CRUSH中删除
 ```bash
-root@ceph02:~# ceph osd crush rm osd.1 
+[root@node1 ~]# ceph osd crush rm osd.1 
 removed item id 1 name 'osd.1' from crush map
 ```
 
 #### 2.5. 删除osd.1的认证信息
 ```bash
-root@ceph02:~# ceph auth del osd.1
+[root@node1 ~]# ceph auth del osd.1
 updated
 ```
 #### 2.6. umount
 ```bash
-umount /dev/sdb1
+[root@node1 ~]# umount /dev/sdb1
 ```
 #### 2.7. 再次查看osd的群集状态
 ```bash
-root@ceph02:~# ceph osd tree
+[root@node1 ~]# ceph osd tree
 ID WEIGHT  TYPE NAME       UP/DOWN REWEIGHT PRIMARY-AFFINITY 
 -1 0.14639 root default                                      
 -2 0.14639     host ceph01                                   
@@ -88,10 +88,10 @@ ID WEIGHT  TYPE NAME       UP/DOWN REWEIGHT PRIMARY-AFFINITY
 ```
 #### 2.8. 登录ceph-deploy节点
 ```bash
-root@ceph01:~# cd /root/my-cluster/
-root@ceph01:~/my-cluster# 
+[root@node1 ~]# cd /root/my-cluster/
+[root@node1 my-cluster]# 
 ```
 #### 2.9 初始化磁盘
 ```bash
-ceph-deploy --overwrite-conf osd  prepare ceph02:/dev/sdb1
+[root@node1 ~]# ceph-deploy --overwrite-conf osd  prepare ceph02:/dev/sdb1
 ```
