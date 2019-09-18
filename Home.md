@@ -7,10 +7,12 @@ Welcome to the ceph wiki!
 [ceph]
 name=ceph
 baseurl=http://mirrors.aliyun.com/ceph/rpm-luminous/el7/x86_64/
+enabled=1
 gpgcheck=0
 [ceph-noarch]
 name=cephnoarch
 baseurl=http://mirrors.aliyun.com/ceph/rpm-luminous/el7/noarch/
 gpgcheck=0
+enabled=1
 ```
 
